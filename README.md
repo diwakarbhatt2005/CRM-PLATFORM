@@ -37,6 +37,10 @@ Password for all accounts: `password123`
 
 Role scoping is enforced on the server: salespeople see their own records, managers see the team's, admins see everything.
 
+## Vercel prototype mode
+
+The build creates and bundles a seeded SQLite demo dataset, so the public prototype can be tried without configuring a hosted database. Each serverless instance copies that sample database to temporary storage. Changes may not persist between requests or after an instance restarts; use only the demo accounts and sample data. This is not a production database setup.
+
 ## What's in v1
 
 1. **Auth & roles** — credentials login, JWT sessions, role checks on every mutation.
