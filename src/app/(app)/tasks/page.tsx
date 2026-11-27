@@ -9,17 +9,14 @@ const GROUP_CONFIG = {
   Overdue: {
     dot: "bg-danger",
     labelClass: "text-danger",
-    tone: "danger" as const,
   },
   Today: {
     dot: "bg-accent",
     labelClass: "text-accent",
-    tone: "accent" as const,
   },
   Upcoming: {
     dot: "bg-border-strong",
     labelClass: "text-muted-foreground",
-    tone: "default" as const,
   },
 } as const;
 
@@ -44,7 +41,7 @@ export default async function TasksPage() {
 
   return (
     <div className="min-h-dvh">
-      <div className="border-b border-border bg-band pb-1">
+      <div className="sticky top-0 z-30 border-b border-border bg-band/95 pb-1 backdrop-blur-md">
         <TasksHeader
           users={options.users}
           accounts={options.accounts}
@@ -72,37 +69,32 @@ export default async function TasksPage() {
             {groups.map((group) => {
               const cfg = GROUP_CONFIG[group.label];
               return (
-                <section key={group.label}>
-                  {/* Section label */}
-                  <div className="mb-2 flex items-center gap-2">
+                <section key={group.label} className="space-y-2.5">
+                  <div className="flex items-center gap-2">
                     <span className={`size-2 rounded-full ${cfg.dot}`} />
                     <h2 className={`text-[13px] font-semibold ${cfg.labelClass}`}>
                       {group.label}
                     </h2>
-                    <span className="nums text-[12px] text-faint">· {group.tasks.length}</span>
+                    <span className="nums inline-flex min-w-5 items-center justify-center rounded-full bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                      {group.tasks.length}
+                    </span>
                   </div>
 
-                  {/* Table */}
-                  <div className="overflow-hidden rounded-[18px] border border-border bg-background">
-                    <div className="w-full overflow-x-auto">
-                      <table className="w-full border-collapse text-left text-sm">
-                        <thead>
-                          <tr>
-                            <th className="border-b border-border bg-background px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-faint">Task</th>
-                            <th className="border-b border-border bg-background px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-faint">Account</th>
-                            <th className="border-b border-border bg-background px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-faint">Deal</th>
-                            <th className="border-b border-border bg-background px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-faint">Due</th>
-                            <th className="border-b border-border bg-background px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-faint">Assignee</th>
-                            <th className="border-b border-border bg-background px-4 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-faint w-12" />
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {group.tasks.map((task) => (
-                            <TaskRow key={task.id} task={task} tone={cfg.tone} />
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                  <div className="overflow-hidden rounded-[16px] border border-border bg-background">
+                    <table className="w-full border-collapse text-left text-sm">
+                      <thead className="sr-only">
+                        <tr>
+                          <th>Task</th>
+                          <th>Due</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {group.tasks.map((task) => (
+                          <TaskRow key={task.id} task={task} />
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 </section>
               );

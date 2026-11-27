@@ -23,7 +23,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Sea
 
   return (
     <div className="min-h-dvh">
-      <div className="border-b border-border bg-band pb-1">
+      <div className="sticky top-0 z-30 border-b border-border bg-band/95 pb-1 backdrop-blur-md">
         <AccountsHeader industry={industry} />
       </div>
 

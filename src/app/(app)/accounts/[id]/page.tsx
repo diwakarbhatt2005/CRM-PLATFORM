@@ -27,7 +27,7 @@ export default async function AccountDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div className="min-h-dvh bg-surface">
-      <section className="border-b border-border bg-band">
+      <section className="sticky top-0 z-30 border-b border-border bg-band/95 backdrop-blur-md">
         <TopBar
           action={
             <AccountDetailActions
@@ -46,28 +46,28 @@ export default async function AccountDetailPage({ params }: { params: Promise<{ 
             />
           }
         />
-
-        <div className="px-5 pb-6 pt-1 sm:px-8 lg:px-10">
-          <Link href="/accounts" className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-3.5" /> All accounts
-          </Link>
-          <h1 className="mt-1.5 font-heading text-[30px] font-light leading-tight tracking-[-0.04em] text-ink sm:text-[34px]">
-            {account.name}
-          </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-muted-foreground">
-            <Chip size="sm" tone="muted">{account.industry}</Chip>
-            {account.location && (
-              <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" /> {account.location}</span>
-            )}
-            {account.website && (
-              <span className="inline-flex items-center gap-1.5"><Globe className="size-3.5" /> {account.website}</span>
-            )}
-            <span className="inline-flex items-center gap-1.5">
-              <Avatar name={account.owner.name} size="xs" /> {account.owner.name}
-            </span>
-          </div>
-        </div>
       </section>
+
+      <div className="border-b border-border bg-band px-5 pb-6 pt-1 sm:px-8 lg:px-10">
+        <Link href="/accounts" className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="size-3.5" /> All accounts
+        </Link>
+        <h1 className="mt-1.5 font-heading text-[30px] font-light leading-tight tracking-[-0.04em] text-ink sm:text-[34px]">
+          {account.name}
+        </h1>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-muted-foreground">
+          <Chip size="sm" tone="muted">{account.industry}</Chip>
+          {account.location && (
+            <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" /> {account.location}</span>
+          )}
+          {account.website && (
+            <span className="inline-flex items-center gap-1.5"><Globe className="size-3.5" /> {account.website}</span>
+          )}
+          <span className="inline-flex items-center gap-1.5">
+            <Avatar name={account.owner.name} size="xs" /> {account.owner.name}
+          </span>
+        </div>
+      </div>
 
       <div className="grid gap-4 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_330px] lg:px-8">
         <div className="min-w-0 space-y-4">

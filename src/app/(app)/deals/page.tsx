@@ -30,7 +30,7 @@ export default async function DealsPage({ searchParams }: { searchParams: Search
 
   return (
     <div className="min-h-dvh bg-surface">
-      <div className="border-b border-border bg-band pb-1">
+      <div className="sticky top-0 z-30 border-b border-border bg-band/95 pb-1 backdrop-blur-md">
         <DealsHeader filters={filters} owners={owners} />
       </div>
 
