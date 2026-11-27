@@ -1,0 +1,169 @@
+// TCG Sales CRM — schema.
+// SQLite for local dev. Enums are stored as strings via TS unions so the same
+// schema lifts to Postgres with only provider/datasource changes.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("SALESPERSON") // SALESPERSON | MANAGER | ADMIN
+  title        String?
+  avatarUrl    String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  ownedAccounts Account[]  @relation("AccountOwner")
+  ownedLeads    Lead[]     @relation("LeadOwner")
+  ownedDeals    Deal[]     @relation("DealOwner")
+  assignedTasks Task[]     @relation("TaskAssignee")
+  activities    Activity[] @relation("ActivityAuthor")
+
+  @@index([role])
+  @@index([name])
+}
+
+model Account {
+  id        String   @id @default(cuid())
+  name      String
+  industry  String
+  website   String?
+  location  String?
+  notes     String?
+  ownerId   String
+  owner     User     @relation("AccountOwner", fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  contacts   Contact[]
+  deals      Deal[]
+  activities Activity[]
+  tasks      Task[]
+  leads      Lead[]     @relation("ConvertedAccount")
+
+  @@index([ownerId])
+  @@index([name])
+  @@index([industry])
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  accountId String
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  name      String
+  title     String?
+  email     String?
+  phone     String?
+  dealRole  String   @default("INFLUENCER") // DECISION_MAKER | TECHNICAL_EVALUATOR | INFLUENCER | PROCUREMENT | CHAMPION
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activities Activity[]
+
+  @@index([accountId])
+  @@index([name])
+}
+
+model Lead {
+  id                 String   @id @default(cuid())
+  name               String
+  company            String
+  email              String?
+  phone              String?
+  source             String   @default("Inbound")
+  status             String   @default("NEW") // NEW | QUALIFIED | CONVERTED | DISQUALIFIED
+  notes              String?
+  ownerId            String
+  owner              User     @relation("LeadOwner", fields: [ownerId], references: [id])
+  convertedAccountId String?
+  convertedAccount   Account? @relation("ConvertedAccount", fields: [convertedAccountId], references: [id])
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([ownerId])
+  @@index([status])
+  @@index([company])
+}
+
+model Deal {
+  id             String    @id @default(cuid())
+  name           String
+  accountId      String
+  account        Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  product        String // mcube | PlanQ | LC-Max | ADMAlytics | Data & AI | Cloud | App Dev | IoT | Mobility | Cybersecurity
+  industry       String
+  value          Int       @default(0) // stored in whole INR/USD units (cents-free)
+  currency       String    @default("USD")
+  stage          String    @default("QUALIFY") // QUALIFY | DISCOVERY | DEMO | PROPOSAL | NEGOTIATION | WON | LOST
+  nextStep       String
+  nextStepDate   DateTime
+  stageEnteredAt DateTime  @default(now())
+  lossReason     String?
+  ownerId        String
+  owner          User      @relation("DealOwner", fields: [ownerId], references: [id])
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  activities Activity[]
+  tasks      Task[]
+
+  @@index([accountId])
+  @@index([ownerId])
+  @@index([stage])
+  @@index([industry])
+  @@index([product])
+  @@index([nextStepDate])
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  type        String // CALL | MEETING | NOTE
+  body        String
+  accountId   String?
+  account     Account? @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  contactId   String?
+  contact     Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  dealId      String?
+  deal        Deal?    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  createdById String
+  createdBy   User     @relation("ActivityAuthor", fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([accountId])
+  @@index([contactId])
+  @@index([dealId])
+  @@index([createdAt])
+}
+
+model Task {
+  id         String   @id @default(cuid())
+  title      String
+  dueDate    DateTime
+  status     String   @default("OPEN") // OPEN | DONE
+  assigneeId String
+  assignee   User     @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  accountId  String?
+  account    Account? @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  dealId     String?
+  deal       Deal?    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([assigneeId])
+  @@index([status])
+  @@index([dueDate])
+  @@index([accountId])
+  @@index([dealId])
+}
