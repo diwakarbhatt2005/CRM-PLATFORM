@@ -13,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -150,9 +149,6 @@ export function DealFormDialog({
       <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle>{deal ? "Edit deal" : "New deal"}</DialogTitle>
-          <DialogDescription>
-            Every open deal needs a next step and a date — that&apos;s what keeps the pipeline honest.
-          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">

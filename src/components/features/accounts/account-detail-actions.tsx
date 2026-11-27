@@ -62,7 +62,6 @@ export function AccountDetailActions({
         open={contactOpen}
         onOpenChange={setContactOpen}
         accountId={account.id}
-        accountName={account.name}
       />
       <ActivityDialog
         open={activityOpen}

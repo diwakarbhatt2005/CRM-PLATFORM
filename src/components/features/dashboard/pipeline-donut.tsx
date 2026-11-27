@@ -26,7 +26,6 @@ export function PipelineDonut({
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-heading text-[19px] font-light tracking-[-0.025em] text-ink">Pipeline by industry</h2>
-          <p className="mt-0.5 text-[12px] text-muted-foreground">Open pipeline value</p>
         </div>
         <span className="inline-flex items-center rounded-full border border-border px-2.5 py-1 text-[11.5px] text-muted-foreground">
           Open
@@ -63,7 +62,6 @@ export function PipelineDonut({
           <p className="nums font-heading text-[26px] font-light leading-none tracking-[-0.05em] text-ink">
             {formatCurrency(total, "USD", true)}
           </p>
-          <p className="mt-1 text-[11px] text-muted-foreground">Open pipeline</p>
         </div>
       </div>
 

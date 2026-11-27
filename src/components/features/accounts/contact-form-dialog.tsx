@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -23,12 +22,10 @@ export function ContactFormDialog({
   open,
   onOpenChange,
   accountId,
-  accountName,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   accountId: string;
-  accountName?: string;
 }) {
   const router = useRouter();
   const [values, setValues] = useState({
@@ -74,9 +71,6 @@ export function ContactFormDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add contact</DialogTitle>
-          <DialogDescription>
-            {accountName ? `Adding a person at ${accountName}.` : "Add a person and their role in the deal."}
-          </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">

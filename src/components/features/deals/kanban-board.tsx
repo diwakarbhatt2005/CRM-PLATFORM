@@ -75,9 +75,8 @@ function Column({
       >
         {children}
         {count === 0 && (
-          <div className="flex h-[120px] flex-col items-center justify-center rounded-[14px] border border-dashed border-border-strong text-center">
+          <div className="flex h-[120px] items-center justify-center rounded-[14px] border border-dashed border-border-strong text-center">
             <p className="text-[12.5px] text-faint">No deals here</p>
-            <p className="mt-0.5 text-[11px] text-faint/80">Drop a card to move it</p>
           </div>
         )}
         {count > 0 && isOver && (

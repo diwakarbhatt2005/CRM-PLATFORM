@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -81,9 +80,6 @@ export function ConvertLeadDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Convert to deal</DialogTitle>
-          <DialogDescription>
-            Creates an account for {lead?.company ?? "the company"}, a contact for {lead?.name ?? "the lead"}, and an open deal — in one step.
-          </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">

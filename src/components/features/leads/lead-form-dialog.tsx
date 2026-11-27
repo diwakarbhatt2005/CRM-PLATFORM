@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -85,7 +84,6 @@ export function LeadFormDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add a lead</DialogTitle>
-          <DialogDescription>Four fields, under a minute. Qualify and convert later.</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">

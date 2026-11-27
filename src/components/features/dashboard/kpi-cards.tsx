@@ -17,14 +17,12 @@ function KpiCard({
   value,
   chip,
   chipTone,
-  subtitle,
 }: {
   icon: LucideIcon;
   label: string;
   value: string;
   chip?: string;
   chipTone?: "success" | "warning" | "danger";
-  subtitle: string;
 }) {
   return (
     <Card className="p-5">
@@ -53,7 +51,6 @@ function KpiCard({
           </span>
         )}
       </div>
-      <p className="mt-1.5 text-[12px] text-muted-foreground">{subtitle}</p>
     </Card>
   );
 }
@@ -67,7 +64,6 @@ export function KpiCards({ kpis }: { kpis: Kpi }) {
         value={formatCurrency(kpis.pipelineValue, "USD", true)}
         chip={`${kpis.openDeals} open`}
         chipTone="success"
-        subtitle="Open pipeline across all stages"
       />
       <KpiCard
         icon={Target}
@@ -75,13 +71,11 @@ export function KpiCards({ kpis }: { kpis: Kpi }) {
         value={`${kpis.winRate}%`}
         chip={`${kpis.wonCount} won`}
         chipTone="success"
-        subtitle={`${kpis.wonCount} won · ${kpis.lostCount} lost`}
       />
       <KpiCard
         icon={CalendarClock}
         label="Tasks overdue"
         value={String(kpis.overdueTasks)}
-        subtitle="Follow-ups past their due date"
       />
     </div>
   );

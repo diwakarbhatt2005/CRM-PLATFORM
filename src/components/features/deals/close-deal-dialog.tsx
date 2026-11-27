@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -69,7 +68,6 @@ export function CloseDealDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Close deal</DialogTitle>
-          <DialogDescription>{deal ? deal.name : "Choose the outcome."}</DialogDescription>
         </DialogHeader>
 
         <div className="grid grid-cols-2 gap-2">

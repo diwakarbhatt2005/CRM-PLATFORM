@@ -42,10 +42,6 @@ export default async function TasksPage() {
     },
   ] as const).filter((group) => group.tasks.length > 0);
 
-  const overdueCount = tasks.filter((task) => startOfDay(task.dueDate).getTime() < today).length;
-  const todayCount = tasks.filter((task) => startOfDay(task.dueDate).getTime() === today).length;
-  const upcomingCount = tasks.length - overdueCount - todayCount;
-
   return (
     <div className="min-h-dvh">
       <div className="border-b border-border bg-band pb-1">
@@ -59,14 +55,10 @@ export default async function TasksPage() {
       </div>
 
       <div className="px-5 py-6 sm:px-8 lg:px-10">
-        {/* Page heading */}
         <div className="mb-4">
           <h1 className="font-heading text-[26px] font-light tracking-[-0.03em] text-ink">
             Activities & Reminders
           </h1>
-          <p className="mt-0.5 text-[12.5px] text-muted-foreground">
-            {overdueCount} overdue · {todayCount} today · {upcomingCount} upcoming
-          </p>
         </div>
 
         {groups.length === 0 ? (

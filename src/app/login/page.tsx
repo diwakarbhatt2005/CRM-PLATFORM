@@ -38,9 +38,6 @@ export default async function LoginPage() {
             <h1 className="mt-2 font-heading text-[28px] font-light leading-tight tracking-[-0.04em] text-ink">
               Sign in
             </h1>
-            <p className="mt-1 text-[13px] text-muted-foreground">
-              Clients, conversations and the deal that&apos;s open.
-            </p>
           </div>
 
           <LoginForm />

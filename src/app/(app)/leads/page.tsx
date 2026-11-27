@@ -38,9 +38,6 @@ export default async function LeadsPage({ searchParams }: { searchParams: Search
       <div className="px-5 py-6 sm:px-8 lg:px-10">
         <div className="mb-4">
           <h1 className="font-heading text-[26px] font-light tracking-[-0.03em] text-ink">Leads</h1>
-          <p className="mt-0.5 text-[12.5px] text-muted-foreground">
-            Add in seconds. Qualify, then convert to a deal.
-          </p>
         </div>
 
         <div className="mb-4 flex flex-wrap gap-1.5">
@@ -70,7 +67,6 @@ export default async function LeadsPage({ searchParams }: { searchParams: Search
           <EmptyState
             icon={<Radar className="size-5" />}
             title={status ? `No ${status.toLowerCase()} leads` : "No leads yet"}
-            description="Add a lead with just a name, company, contact and owner — then qualify it when there's real intent."
           />
         ) : (
           <TableShell>

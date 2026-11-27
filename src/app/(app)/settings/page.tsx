@@ -28,9 +28,6 @@ export default async function SettingsPage() {
             <ShieldCheck className="size-5" />
           </span>
           <h1 className="font-heading text-[26px] font-light text-ink">Admins only</h1>
-          <p className="mt-2 text-[13px] text-muted-foreground">
-            Settings holds user management. Ask an admin if you need a role changed.
-          </p>
         </div>
       </div>
     );
@@ -50,7 +47,6 @@ export default async function SettingsPage() {
       <div className="px-5 py-6 sm:px-8 lg:px-10">
         <div className="mb-5">
           <h1 className="font-heading text-[26px] font-light tracking-[-0.03em] text-ink">Settings</h1>
-          <p className="mt-0.5 text-[12.5px] text-muted-foreground">Users, roles and what&apos;s coming next for the CRM.</p>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
@@ -58,9 +54,6 @@ export default async function SettingsPage() {
             <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
               <div>
                 <h2 className="font-heading text-[19px] font-light tracking-[-0.02em] text-ink">Users</h2>
-                <p className="text-[11.5px] text-muted-foreground">
-                  Roles are enforced on the server: salespeople see their own records, managers the team, admins everything.
-                </p>
               </div>
               {(isAdmin || isManager) && <InviteMemberDialog />}
             </div>

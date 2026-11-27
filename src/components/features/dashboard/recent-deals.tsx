@@ -23,7 +23,6 @@ export function RecentDeals({ deals, className }: { deals: DealRow[]; className?
       <div className="flex items-center justify-between px-5 py-4 sm:px-6">
         <div>
           <h2 className="font-heading text-[19px] font-light tracking-[-0.025em] text-ink">Recent deals</h2>
-          <p className="mt-0.5 text-[12px] text-muted-foreground">Latest opportunities added</p>
         </div>
         <Link href="/deals" className="inline-flex items-center gap-1 text-[12.5px] text-muted-foreground hover:text-foreground hover:underline">
           View all <ArrowRight className="size-3.5" />

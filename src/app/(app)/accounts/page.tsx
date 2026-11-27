@@ -42,10 +42,6 @@ export default async function AccountsPage({ searchParams }: { searchParams: Sea
           <EmptyState
             icon={<Building2 className="size-5" />}
             title="No accounts yet"
-            description="Add your first company, then add its people and deals."
-            action={
-              <span className="text-[12.5px] text-muted-foreground">Use “Add account” above to start.</span>
-            }
           />
         ) : (
           <TableShell>

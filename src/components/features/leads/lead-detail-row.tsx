@@ -15,7 +15,6 @@ import { Td, Tr } from "@/components/ui/table";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -150,7 +149,6 @@ export function LeadDetailRow({ lead }: { lead: LeadListItem }) {
               <Avatar name={lead.name} size="xl" />
               <div className="min-w-0 flex-1">
                 <DialogTitle>{lead.name}</DialogTitle>
-                <DialogDescription>{lead.company}</DialogDescription>
               </div>
               <Chip size="sm" tone={STATUS_TONE[lead.status] ?? "muted"}>
                 {LEAD_STATUS_LABELS[lead.status as LeadStatus] ?? lead.status}

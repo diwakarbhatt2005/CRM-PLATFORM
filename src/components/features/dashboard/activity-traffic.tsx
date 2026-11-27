@@ -35,7 +35,6 @@ export function ActivityTraffic({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-heading text-[19px] font-light tracking-[-0.025em] text-ink">Activity traffic</h2>
-          <p className="mt-0.5 text-[12px] text-muted-foreground">Calls, meetings and notes · last 12 weeks</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="hidden items-center gap-3 sm:flex">
