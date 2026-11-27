@@ -13,7 +13,7 @@ export function DashboardHeader({
   user: { name: string; role: Role; title: string | null };
 }) {
   return (
-    <header className="flex h-[72px] items-center gap-3 border-b border-border bg-background px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-[72px] items-center gap-3 border-b border-border bg-background/95 px-4 shadow-[0_4px_16px_-14px_rgba(29,35,101,0.35)] backdrop-blur-md sm:px-6 lg:px-8">
       <MobileMenuButton />
       <h1 className="font-heading text-[21px] font-light tracking-[-0.03em] text-ink sm:text-[25px]">
         My Dashboard
