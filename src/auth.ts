@@ -10,6 +10,25 @@ const credentialsSchema = z.object({
   password: z.string().min(1),
 });
 
+const DEMO_PASSWORD = "password123";
+const DEMO_USERS: Record<string, { name: string; role: Role; title: string }> = {
+  "sales@tcgdigital.com": {
+    name: "Kavya Iyer",
+    role: "SALESPERSON",
+    title: "Enterprise Account Executive",
+  },
+  "manager@tcgdigital.com": {
+    name: "Rohan Kapoor",
+    role: "MANAGER",
+    title: "Regional Sales Manager",
+  },
+  "admin@tcgdigital.com": {
+    name: "Ananya Menon",
+    role: "ADMIN",
+    title: "VP, Sales Operations",
+  },
+};
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 7 },
   pages: { signIn: "/login" },
@@ -24,9 +43,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const parsed = credentialsSchema.safeParse(credentials);
         if (!parsed.success) return null;
 
-        const user = await db.user.findUnique({
-          where: { email: parsed.data.email.toLowerCase() },
-        });
+        const email = parsed.data.email.toLowerCase();
+        let user = await db.user.findUnique({ where: { email } });
+
+        if (!user && parsed.data.password === DEMO_PASSWORD) {
+          const demoUser = DEMO_USERS[email];
+          if (!demoUser) return null;
+
+          user = await db.user.upsert({
+            where: { email },
+            update: {},
+            create: {
+              email,
+              ...demoUser,
+              passwordHash: await bcrypt.hash(DEMO_PASSWORD, 10),
+            },
+          });
+        }
+
         if (!user || !user.isActive) return null;
 
         const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
